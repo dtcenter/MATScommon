@@ -11,12 +11,11 @@ Template.textSeriesOutput.helpers({
     },
     curveText: function () {
         var text = this.label + ": " +
-            this.model + ":" +
+            this['data source'] + ":" +
             this.region.split(' ')[0] + ", "  +
             this.bottom + "-" +
             this.top + "mb " +
             this.variable + " " +
-            this.statistic + " " +
             this['forecast length'] +"h";
         return text;
     },
@@ -39,6 +38,8 @@ Template.textSeriesOutput.helpers({
             return false;
         }
         var fillStr = settings.NullFillString;
+        var curves = Session.get('Curves');
+        var curveNums = curves.length;
         for (var curveIndex = 0; curveIndex < curveNums; curveIndex++) {
             var pdata = plotResult.data[curveIndex].data[rowIndex][1] !== null?(plotResult.data[curveIndex].data[rowIndex][1]).toPrecision(4):fillStr;
             line += "<td>" + pdata + "</td>";
@@ -50,7 +51,7 @@ Template.textSeriesOutput.helpers({
         if (curves === undefined || curves.length == 0) {
             return;
         }
-        if (plotResult.data === undefined || plotResult.data.length == 1) {
+        if (plotResult.data === undefined) {
             return;
         }
         var cindex;
@@ -63,8 +64,6 @@ Template.textSeriesOutput.helpers({
         for (var di = 0; di < plotResult.data[cindex].data.length; di++){
             if (plotResult.data[cindex].data[di][1] !== null) data.push(plotResult.data[cindex].data[di][1]);
         }
-
-
         var weimean = mean(data).toPrecision(4);
         var min =  Math.min.apply(Math, data).toPrecision(4);
         var max =  Math.max.apply(Math, data).toPrecision(4);
