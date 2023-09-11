@@ -200,6 +200,9 @@ class MatsMiddleTimeSeries {
         /{{fcstValidEpoch}}/g,
         JSON.stringify(fveArraySlice)
       );
+      if (this.logToFile === true && iofve === 0) {
+        this.mmCommon.writeToLocalFile("/scratch/matsMiddle/output/obs.sql", sql);
+      }
       const prSlice = this.conn.cluster.query(sql);
       promises.push(prSlice);
       prSlice.then((qr) => {
@@ -288,6 +291,9 @@ class MatsMiddleTimeSeries {
         /{{fcstValidEpoch}}/g,
         JSON.stringify(fveArraySlice)
       );
+      if (this.logToFile === true && imfve === 0) {
+        this.mmCommon.writeToLocalFile("/scratch/matsMiddle/output/model.sql", sql);
+      }
       const prSlice = this.conn.cluster.query(sql);
 
       promises.push(prSlice);
@@ -339,55 +345,25 @@ class MatsMiddleTimeSeries {
         }
       }
 
-      const stats_fve = {};
-      stats_fve.avtime = obsSingleFve.avtime;
-      stats_fve.hit = 0;
-      stats_fve.miss = 0;
-      stats_fve.fa = 0;
-      stats_fve.cn = 0;
-      stats_fve.N0 = 0;
-      stats_fve.N_times = 1;
-      stats_fve.sub_data = [];
+      const ctc_fve = {};
+      ctc_fve.avtime = obsSingleFve.avtime;
+      ctc_fve.hit = 0;
+      ctc_fve.miss = 0;
+      ctc_fve.fa = 0;
+      ctc_fve.cn = 0;
+      ctc_fve.N0 = 0;
+      ctc_fve.N_times = 1;
+      ctc_fve.sub_data = [];
 
-      for (let i = 0; i < this.stationNames.length; i++) {
-        const station = this.stationNames[i];
-        const varVal_o = obsSingleFve.stations[station];
-        const varVal_m = modelSingleFve.stations[station];
-
-        if (varVal_o && varVal_m) {
-          stats_fve.N0 += 1;
-          let sub = `${fve};`;
-          if (varVal_o < threshold && varVal_m < threshold) {
-            stats_fve.hit += 1;
-            sub += "1;";
-          } else {
-            sub += "0;";
-          }
-
-          if (varVal_o >= threshold && varVal_m < threshold) {
-            stats_fve.fa += 1;
-            sub += "1;";
-          } else {
-            sub += "0;";
-          }
-
-          if (varVal_o < threshold && varVal_m >= threshold) {
-            stats_fve.miss += 1;
-            sub += "1;";
-          } else {
-            sub += "0;";
-          }
-
-          if (varVal_o >= threshold && varVal_m >= threshold) {
-            stats_fve.cn += 1;
-            sub += "1";
-          } else {
-            sub += "0";
-          }
-          stats_fve.sub_data.push(sub);
-        }
-      }
-      this.ctc.push(stats_fve);
+      this.mmCommon.computeCtcForStations(
+        fve,
+        threshold,
+        ctc_fve,
+        this.stationNames,
+        obsSingleFve,
+        modelSingleFve
+      );
+      this.ctc.push(ctc_fve);
     }
 
     const endTime = new Date().valueOf();
