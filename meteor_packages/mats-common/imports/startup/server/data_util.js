@@ -290,28 +290,6 @@ const doColorScheme = function () {
   }
 };
 
-// utility for google login capabilities in MATS -- broken for esrl.noaa.gov/gsd/mats?
-const doCredentials = function () {
-  
-  if (
-    matsCollections.Settings.findOne({}) === undefined ||
-    matsCollections.Settings.findOne({}).resetFromCode === undefined ||
-    matsCollections.Settings.findOne({}).resetFromCode === true
-  ) {
-    matsCollections.Credentials.remove({});
-  }
-  if (matsCollections.Credentials.find().count() === 0) {
-    matsCollections.Credentials.insert({
-      name: "oauth_google",
-
-
-
-
-
-    });
-  }
-};
-
 // another utility to assist at logging into MATS
 const doRoles = function () {
   if (
@@ -2177,7 +2155,6 @@ export default matsDataUtils = {
   secsConvert,
   doAuthorization,
   doColorScheme,
-  doCredentials,
   doRoles,
   doSettings,
   callMetadataAPI,
