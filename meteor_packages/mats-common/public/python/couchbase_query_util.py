@@ -245,10 +245,13 @@ class CBQueryUtil:
             date_array = self.get_date_array(idx, cluster, options, line_type, database, date_variable, from_secs, to_secs, vts)
             doc_IDs = self.get_doc_IDs(doc_ID_template, versions, date_array, storms)
             statement = statement.replace("{{docIDTemplate}}", json.dumps(doc_IDs))
+            with open("/Users/gopa.padmanabhan/scratch/query_from_python.sql", "w", encoding="utf-8") as f:
+                f.write(statement)
 
             try:
                 result = cluster.query(statement, QueryOptions(metrics=True))
                 rows = result.rows()
+                file = open("/Users/gopa.padmanabhan/scratch/python_result_rows.json", "w")
             except CouchbaseException as e:
                 self.error[idx] = "Error executing query: " + str(e)
             else:
@@ -280,6 +283,7 @@ class CBQueryUtil:
                     ind_var = 'avtime'
 
                 for row in rows:
+                    file.write(str(row) + "\n\n")
                     if plot_type != "Dieoff":
                         parsed_row = {
                             "nTimes": 0,
@@ -363,6 +367,7 @@ class CBQueryUtil:
 
             idx = idx + 1
 
+        file.close()
         self.data = return_obj["data"]
         self.error = return_obj["error"]
         self.n0 = return_obj["n0"]
