@@ -45,7 +45,7 @@ Package.onUse(function (api) {
     "csv-stringify": "6.9.0",
 
     // dates
-    daterangepicker: "3.1.0",
+    daterangepicker: "4.0.2",
     "vanillajs-datepicker": "1.3.4",
 
     // make things pretty
