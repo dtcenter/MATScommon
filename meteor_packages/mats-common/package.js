@@ -6,7 +6,7 @@
 
 Package.describe({
   name: "randyp:mats-common",
-  version: "6.3.7",
+  version: "6.3.8",
   // Brief, one-line summary of the package.
   summary: "MATScommon files provides common functionality for MATS/METexpress apps",
   // URL to the Git repository containing the source code for this package.
@@ -17,7 +17,7 @@ Package.describe({
 });
 
 Package.onUse(function (api) {
-  api.versionsFrom("3.5.4");
+  api.versionsFrom("3.6.1");
   Npm.depends({
     // ******* npm packages
 
@@ -27,25 +27,25 @@ Package.onUse(function (api) {
 
     // things to do with querying
     "python-shell": "5.0.0",
-    couchbase: "4.7.2",
+    couchbase: "4.8.0",
     url: "0.11.4",
 
     // things to do with downsizing and caching data
     "file-system-cache": "3.0.0",
     "downsample-lttb": "0.0.1",
     "object-hash": "3.0.0",
-    "object-sizeof": "2.6.5",
+    "object-sizeof": "3.0.1",
 
     // data tables for scorecard
-    "datatables.net-bs": "3.1.5",
-    "datatables.net-dt": "3.1.5",
+    "datatables.net-bs": "3.1.6",
+    "datatables.net-dt": "3.1.6",
 
     // saving to png or csv files
     html2canvas: "1.4.1",
     "csv-stringify": "6.9.0",
 
     // dates
-    daterangepicker: "3.1.0",
+    daterangepicker: "4.0.2",
     "vanillajs-datepicker": "1.3.4",
 
     // make things pretty
