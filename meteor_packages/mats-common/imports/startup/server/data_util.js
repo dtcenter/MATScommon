@@ -300,7 +300,6 @@ const doColorScheme = function () {
 
 // utility for google login capabilities in MATS -- broken for esrl.noaa.gov/gsd/mats?
 const doCredentials = function () {
-  
   if (
     matsCollections.Settings.findOne({}) === undefined ||
     matsCollections.Settings.findOne({}).resetFromCode === undefined ||
@@ -311,11 +310,6 @@ const doCredentials = function () {
   if (matsCollections.Credentials.find().count() === 0) {
     matsCollections.Credentials.insert({
       name: "oauth_google",
-
-
-
-
-
     });
   }
 };
