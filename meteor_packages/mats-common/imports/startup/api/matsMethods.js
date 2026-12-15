@@ -2114,21 +2114,12 @@ const emailImage = new ValidatedMethod({
     }
     const fromAddress = Meteor.user().services.google.email;
 
-
-
-
-
-
-
-
     const credentials = matsCollections.Credentials.findOne(
       {
         name: "oauth_google",
       },
       {
-   1,
         clientSecret: 1,
-   1,
       }
     );
     const { clientId } = credentials;
