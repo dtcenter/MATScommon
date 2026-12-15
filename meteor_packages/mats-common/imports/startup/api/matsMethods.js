@@ -1047,18 +1047,8 @@ const emailImage = new ValidatedMethod({
             throw new Meteor.Error(401, "not-logged-in");
         }
         var fromAddress = Meteor.user().services.google.email;
-    
-    
-        //http://stackoverflow.com/questions/24098461/nodemailer-gmail-what-exactly-is-a-refresh-token-and-how-do-i-get-one/24123550
-
-    
-        
-        
-        
         var credentials = matsCollections.Credentials.findOne({name: "oauth_google"}, {
-       1,
             clientSecret: 1,
-       1
         });
         var clientId = credentials.clientId;
         var clientSecret = credentials.clientSecret;
