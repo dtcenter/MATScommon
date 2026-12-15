@@ -46,7 +46,7 @@ if (Meteor.isServer) {
     },
     {
       expireAfterSeconds: 3600 * 8,
-    }
+    },
   ); // 8 hour expiration
   LayoutStoreCollection.rawCollection().createIndex(
     {
@@ -54,7 +54,7 @@ if (Meteor.isServer) {
     },
     {
       expireAfterSeconds: 900,
-    }
+    },
   ); // 15 min expiration
 
   // set the default proxy prefix path to ""
@@ -71,14 +71,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/status`,
     function (params, req, res, next) {
       Picker.middleware(_status(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/status`,
     function (params, req, res, next) {
       Picker.middleware(_status(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/_getCSV/:key", function (params, req, res, next) {
@@ -89,14 +89,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/_getCSV/:key`,
     function (params, req, res, next) {
       Picker.middleware(_getCSV(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/app:/_getCSV/:key`,
     function (params, req, res, next) {
       Picker.middleware(_getCSV(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/CSV/:f/:key/:m/:a", function (params, req, res, next) {
@@ -107,14 +107,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/CSV/:f/:key/:m/:a`,
     function (params, req, res, next) {
       Picker.middleware(_getCSV(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/CSV/:f/:key/:m/:a`,
     function (params, req, res, next) {
       Picker.middleware(_getCSV(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/_getJSON/:key", function (params, req, res, next) {
@@ -125,14 +125,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/_getJSON/:key`,
     function (params, req, res, next) {
       Picker.middleware(_getJSON(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/app:/_getJSON/:key`,
     function (params, req, res, next) {
       Picker.middleware(_getJSON(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/JSON/:f/:key/:m/:a", function (params, req, res, next) {
@@ -143,14 +143,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/JSON/:f/:key/:m/:a`,
     function (params, req, res, next) {
       Picker.middleware(_getJSON(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/JSON/:f/:key/:m/:a`,
     function (params, req, res, next) {
       Picker.middleware(_getJSON(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/clearCache", function (params, req, res, next) {
@@ -161,14 +161,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/clearCache`,
     function (params, req, res, next) {
       Picker.middleware(_clearCache(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/clearCache`,
     function (params, req, res, next) {
       Picker.middleware(_clearCache(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getApps", function (params, req, res, next) {
@@ -179,14 +179,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getApps`,
     function (params, req, res, next) {
       Picker.middleware(_getApps(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getApps`,
     function (params, req, res, next) {
       Picker.middleware(_getApps(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getAppSumsDBs", function (params, req, res, next) {
@@ -197,14 +197,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getAppSumsDBs`,
     function (params, req, res, next) {
       Picker.middleware(_getAppSumsDBs(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getAppSumsDBs`,
     function (params, req, res, next) {
       Picker.middleware(_getAppSumsDBs(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getModels", function (params, req, res, next) {
@@ -215,14 +215,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getModels`,
     function (params, req, res, next) {
       Picker.middleware(_getModels(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getModels`,
     function (params, req, res, next) {
       Picker.middleware(_getModels(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getRegions", function (params, req, res, next) {
@@ -233,14 +233,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getRegions`,
     function (params, req, res, next) {
       Picker.middleware(_getRegions(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getRegions`,
     function (params, req, res, next) {
       Picker.middleware(_getRegions(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getRegionsValuesMap", function (params, req, res, next) {
@@ -251,14 +251,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getRegionsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getRegionsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getRegionsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getRegionsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getStatistics", function (params, req, res, next) {
@@ -269,14 +269,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getStatistics`,
     function (params, req, res, next) {
       Picker.middleware(_getStatistics(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getStatistics`,
     function (params, req, res, next) {
       Picker.middleware(_getStatistics(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getStatisticsValuesMap", function (params, req, res, next) {
@@ -287,14 +287,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getStatisticsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getStatisticsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getStatisticsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getStatisticsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getVariables", function (params, req, res, next) {
@@ -305,14 +305,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getVariables`,
     function (params, req, res, next) {
       Picker.middleware(_getVariables(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getVariables`,
     function (params, req, res, next) {
       Picker.middleware(_getVariables(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getVariablesValuesMap", function (params, req, res, next) {
@@ -323,14 +323,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getVariablesValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getVariablesValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getVariablesValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getVariablesValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getThresholds", function (params, req, res, next) {
@@ -341,14 +341,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getThresholds`,
     function (params, req, res, next) {
       Picker.middleware(_getThresholds(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getThresholds`,
     function (params, req, res, next) {
       Picker.middleware(_getThresholds(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getThresholdsValuesMap", function (params, req, res, next) {
@@ -359,14 +359,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getThresholdsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getThresholdsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getThresholdsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getThresholdsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getScales", function (params, req, res, next) {
@@ -377,14 +377,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getScales`,
     function (params, req, res, next) {
       Picker.middleware(_getScales(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getScales`,
     function (params, req, res, next) {
       Picker.middleware(_getScales(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getScalesValuesMap", function (params, req, res, next) {
@@ -395,14 +395,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getScalesValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getScalesValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getScalesValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getScalesValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getTruths", function (params, req, res, next) {
@@ -413,14 +413,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getTruths`,
     function (params, req, res, next) {
       Picker.middleware(_getTruths(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getTruths`,
     function (params, req, res, next) {
       Picker.middleware(_getTruths(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getTruthsValuesMap", function (params, req, res, next) {
@@ -431,14 +431,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getTruthsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getTruthsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getTruthsValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getTruthsValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getFcstLengths", function (params, req, res, next) {
@@ -449,14 +449,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getFcstLengths`,
     function (params, req, res, next) {
       Picker.middleware(_getFcstLengths(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getFcstLengths`,
     function (params, req, res, next) {
       Picker.middleware(_getFcstLengths(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getFcstTypes", function (params, req, res, next) {
@@ -467,14 +467,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getFcstTypes`,
     function (params, req, res, next) {
       Picker.middleware(_getFcstTypes(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getFcstTypes`,
     function (params, req, res, next) {
       Picker.middleware(_getFcstTypes(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getFcstTypesValuesMap", function (params, req, res, next) {
@@ -485,14 +485,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getFcstTypesValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getFcstTypesValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getFcstTypesValuesMap`,
     function (params, req, res, next) {
       Picker.middleware(_getFcstTypesValuesMap(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getValidTimes", function (params, req, res, next) {
@@ -503,14 +503,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getValidTimes`,
     function (params, req, res, next) {
       Picker.middleware(_getValidTimes(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getValidTimes`,
     function (params, req, res, next) {
       Picker.middleware(_getValidTimes(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getLevels", function (params, req, res, next) {
@@ -521,14 +521,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getLevels`,
     function (params, req, res, next) {
       Picker.middleware(_getLevels(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getLevels`,
     function (params, req, res, next) {
       Picker.middleware(_getLevels(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/getDates", function (params, req, res, next) {
@@ -539,14 +539,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/getDates`,
     function (params, req, res, next) {
       Picker.middleware(_getDates(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/getDates`,
     function (params, req, res, next) {
       Picker.middleware(_getDates(params, req, res, next));
-    }
+    },
   );
 
   // create picker routes for refreshMetaData
@@ -558,14 +558,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/refreshMetadata`,
     function (params, req, res, next) {
       Picker.middleware(_refreshMetadataMWltData(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/refreshMetadata`,
     function (params, req, res, next) {
       Picker.middleware(_refreshMetadataMWltData(params, req, res, next));
-    }
+    },
   );
   Picker.route("/refreshScorecard/:docId", function (params, req, res, next) {
     Picker.middleware(_refreshScorecard(params, req, res, next));
@@ -575,14 +575,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/refreshScorecard/:docId`,
     function (params, req, res, next) {
       Picker.middleware(_refreshScorecard(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/refreshScorecard/:docId`,
     function (params, req, res, next) {
       Picker.middleware(_refreshScorecard(params, req, res, next));
-    }
+    },
   );
 
   Picker.route("/setStatusScorecard/:docId", function (params, req, res, next) {
@@ -593,14 +593,14 @@ if (Meteor.isServer) {
     `${Meteor.settings.public.proxy_prefix_path}/setStatusScorecard/:docId`,
     function (params, req, res, next) {
       Picker.middleware(_setStatusScorecard(params, req, res, next));
-    }
+    },
   );
 
   Picker.route(
     `${Meteor.settings.public.proxy_prefix_path}/:app/setStatusScorecard/:docId`,
     function (params, req, res, next) {
       Picker.middleware(_setStatusScorecard(params, req, res, next));
-    }
+    },
   );
 }
 
@@ -642,7 +642,7 @@ const _checkMetaDataRefresh = async function () {
                 `SELECT UNIX_TIMESTAMP(UPDATE_TIME)` +
                   `    FROM   information_schema.tables` +
                   `    WHERE  TABLE_SCHEMA = '${dbName}'` +
-                  `    AND TABLE_NAME = '${tName}'`
+                  `    AND TABLE_NAME = '${tName}'`,
               );
               updatedEpoch = rows[0]["UNIX_TIMESTAMP(UPDATE_TIME)"];
               break;
@@ -670,7 +670,7 @@ const _checkMetaDataRefresh = async function () {
         }
       } catch (e) {
         throw new Error(
-          `_checkMetaDataRefresh - error finding last update time for database: ${dbName} and table: ${tName}, ERROR:${e.message}`
+          `_checkMetaDataRefresh - error finding last update time for database: ${dbName} and table: ${tName}, ERROR:${e.message}`,
         );
       }
       const lastRefreshedEpoch = moment.utc(lastRefreshed).valueOf() / 1000;
@@ -703,7 +703,7 @@ const _checkMetaDataRefresh = async function () {
           $set: {
             lastRefreshed: moment().format(),
           },
-        }
+        },
       );
     }
   }
@@ -715,7 +715,7 @@ const _status = function (params, req, res, next) {
   if (Meteor.isServer) {
     const settings = matsCollections.Settings.findOne();
     res.end(
-      `<body><div id='status'>Running: version - ${settings.appVersion} </div></body>`
+      `<body><div id='status'>Running: version - ${settings.appVersion} </div></body>`,
     );
   }
 };
@@ -733,7 +733,7 @@ const _dropScorecardInstance = async function (
   userName,
   name,
   submittedTime,
-  processedAt
+  processedAt,
 ) {
   try {
     if (cbScorecardPool === undefined) {
@@ -1340,7 +1340,7 @@ const _getCSV = function (params, req, res, next) {
       for (let si = 0; si < statArray.length; si++) {
         statResultArray.push(Object.keys(statArray[si])); // push the stat header for this curve(keys)
         statResultArray.push(
-          statArray[si].n === 0 ? [statArray[si].label] : Object.values(statArray[si])
+          statArray[si].n === 0 ? [statArray[si].label] : Object.values(statArray[si]),
         ); // push the stats for this curve
       }
 
@@ -1355,7 +1355,7 @@ const _getCSV = function (params, req, res, next) {
           dataSubArray[0] === undefined
             ? "NO DATA"
             : Object.keys(dataSubArray[0]).filter(
-                (key) => key.indexOf("Curve") !== -1
+                (key) => key.indexOf("Curve") !== -1,
               )[0];
         dataResultArray.push(dataHeader); // push this curve data header (keys)
         if (dataSubArray[0] === undefined) {
@@ -1396,9 +1396,9 @@ const _getCSV = function (params, req, res, next) {
               }
               res.write(output);
               res.end();
-            }
+            },
           );
-        }
+        },
       );
     } catch (e) {
       console.log("error retrieving data: ", e);
@@ -1906,7 +1906,7 @@ const _getFlattenedResultData = function (rk, p, np) {
       return returnData;
     } catch (error) {
       throw new Meteor.Error(
-        `Error in _getFlattenedResultData function: ${error.message}`
+        `Error in _getFlattenedResultData function: ${error.message}`,
       );
     }
   }
@@ -2015,7 +2015,7 @@ const _refreshMetadataMWltData = function (params, req, res, next) {
         `<body>` +
           `<h1>refreshMetadata Failed!</h1>` +
           `<p>${e.message}</p>` +
-          `</body>`
+          `</body>`,
       );
     }
     res.end("<body><h1>refreshMetadata Done!</h1></body>");
@@ -2059,7 +2059,7 @@ const _refreshScorecard = function (params, req, res, next) {
                 createdAt: new Date(),
                 scorecard: result[0],
               },
-            }
+            },
           );
         }
         res.end("<body><h1>refreshScorecard Done!</h1></body>");
@@ -2069,7 +2069,7 @@ const _refreshScorecard = function (params, req, res, next) {
           `<body>` +
             `<h1>refreshScorecard Failed!</h1>` +
             `<p>${err.message}</p>` +
-            `</body>`
+            `</body>`,
         );
       });
   }
@@ -2083,7 +2083,7 @@ const _setStatusScorecard = function (params, req, res, next) {
       "data",
       Meteor.bindEnvironment(function (data) {
         body += data;
-      })
+      }),
     );
 
     req.on(
@@ -2106,7 +2106,7 @@ const _setStatusScorecard = function (params, req, res, next) {
               $set: {
                 status,
               },
-            }
+            },
           );
           // set error if there is one somehow. (use the session?)
           res.end("<body><h1>setScorecardStatus Done!</h1></body>");
@@ -2116,10 +2116,10 @@ const _setStatusScorecard = function (params, req, res, next) {
             `<body>` +
               `<h1>setScorecardStatus Failed!</h1>` +
               `<p>${err.message}</p>` +
-              `</body>`
+              `</body>`,
           );
         }
-      })
+      }),
     );
   }
 };
@@ -2184,7 +2184,7 @@ const _saveResultData = function (result) {
             // downsampled equivalent values.
             for (ki = 0; ki < nonArrayKeys.length; ki++) {
               dsData[nonArrayKeys[ki]] = JSON.parse(
-                JSON.stringify(result.data[ci][nonArrayKeys[ki]])
+                JSON.stringify(result.data[ci][nonArrayKeys[ki]]),
               );
             }
             // remove the original error_y array data.
@@ -2254,7 +2254,7 @@ const _write_settings = function (settings, appName) {
   let settingsPath = process.env.METEOR_SETTINGS_DIR;
   if (!settingsPath) {
     console.log(
-      "environment var METEOR_SETTINGS_DIR is undefined: setting it to /usr/app/settings"
+      "environment var METEOR_SETTINGS_DIR is undefined: setting it to /usr/app/settings",
     );
     settingsPath = "/usr/app/settings";
   }
@@ -2326,7 +2326,7 @@ const _getScorecardData = async function (userName, name, submitted, processedAt
           createdAt: new Date(),
           scorecard: result[0],
         },
-      }
+      },
     );
     const docID = matsCollections.Scorecard.findOne(
       {
@@ -2335,7 +2335,7 @@ const _getScorecardData = async function (userName, name, submitted, processedAt
         "scorecard.submitted": result[0].submitted,
         "scorecard.processedAt": result[0].processedAt,
       },
-      { _id: 1 }
+      { _id: 1 },
     )._id;
     // no need to return the whole thing, just the identifying fields
     // and the ID. The app will find the whole thing in the mongo collection.
@@ -2401,7 +2401,7 @@ const _getPlotParamsFromScorecardInstance = async function (
   userName,
   name,
   submitted,
-  processedAt
+  processedAt,
 ) {
   try {
     if (cbScorecardPool === undefined) {
@@ -2449,7 +2449,7 @@ const addSentAddress = new ValidatedMethod({
       {
         address: toAddress,
         userId: Meteor.userId(),
-      }
+      },
     );
     return false;
   },
@@ -2494,7 +2494,7 @@ const applyAuthorization = new ValidatedMethod({
               $set: {
                 description: userRoleDescription,
               },
-            }
+            },
           );
           roleName = userRoleName;
         } else {
@@ -2511,7 +2511,7 @@ const applyAuthorization = new ValidatedMethod({
                 $set: {
                   description: userRoleDescription,
                 },
-              }
+              },
             );
           }
         }
@@ -2537,7 +2537,7 @@ const applyAuthorization = new ValidatedMethod({
               $set: {
                 roles,
               },
-            }
+            },
           );
         }
       } else if (newUserEmail) {
@@ -2561,7 +2561,7 @@ const applyAuthorization = new ValidatedMethod({
                 $set: {
                   roles,
                 },
-              }
+              },
             );
           }
         } else {
@@ -2579,7 +2579,7 @@ const applyAuthorization = new ValidatedMethod({
                 $set: {
                   roles,
                 },
-              }
+              },
             );
           }
         }
@@ -2616,7 +2616,7 @@ const applyDatabaseSettings = new ValidatedMethod({
               user: settings.user,
               password: settings.password,
             },
-          }
+          },
         );
       }
       return false;
@@ -2667,7 +2667,7 @@ const dropScorecardInstance = new ValidatedMethod({
         params.userName,
         params.name,
         params.submittedTime,
-        params.processedAt
+        params.processedAt,
       );
     }
   },
@@ -2695,23 +2695,13 @@ const emailImage = new ValidatedMethod({
       throw new Meteor.Error(401, "not-logged-in");
     }
     const fromAddress = Meteor.user().services.google.email;
-
-
-
-
-
-
-
-
     const credentials = matsCollections.Credentials.findOne(
       {
         name: "oauth_google",
       },
       {
-   1,
         clientSecret: 1,
-   1,
-      }
+      },
     );
     const { clientId } = credentials;
     const { clientSecret } = credentials;
@@ -2751,7 +2741,7 @@ const emailImage = new ValidatedMethod({
       smtpTransporter.sendMail(mailOptions, function (error, response) {
         if (error) {
           console.log(
-            `smtpTransporter error ${error} from:${fromAddress} to:${toAddress}`
+            `smtpTransporter error ${error} from:${fromAddress} to:${toAddress}`,
           );
         } else {
           console.log(`${response} from:${fromAddress} to:${toAddress}`);
@@ -2847,7 +2837,7 @@ const getGraphData = new ValidatedMethod({
           {},
           {
             disableOplog: true,
-          }
+          },
         );
         if (dsResults !== undefined) {
           // results are in the mongo cache downsampled collection - returned the downsampled graph data
@@ -2861,7 +2851,7 @@ const getGraphData = new ValidatedMethod({
               $set: {
                 createdAt: new Date(),
               },
-            }
+            },
           );
         } else {
           ret = results; // {key:someKey, result:resultObject}
@@ -2876,7 +2866,7 @@ const getGraphData = new ValidatedMethod({
           throw new Meteor.Error(dataFunctionError.message);
         } else {
           throw new Meteor.Error(
-            `Error in getGraphData function:${dataFunction} : ${dataFunctionError.message}`
+            `Error in getGraphData function:${dataFunction} : ${dataFunctionError.message}`,
           );
         }
       }
@@ -2904,7 +2894,7 @@ const getGraphDataByKey = new ValidatedMethod({
           {},
           {
             disableOplog: true,
-          }
+          },
         );
         if (dsResults !== undefined) {
           ret = dsResults;
@@ -2916,7 +2906,7 @@ const getGraphDataByKey = new ValidatedMethod({
         return ret;
       } catch (error) {
         throw new Meteor.Error(
-          `Error in getGraphDataByKey function:${key} : ${error.message}`
+          `Error in getGraphDataByKey function:${key} : ${error.message}`,
         );
       }
     }
@@ -2962,7 +2952,7 @@ const getScorecardSettings = new ValidatedMethod({
         return { scorecardSettings: rv.content };
       } catch (error) {
         throw new Meteor.Error(
-          `Error in getScorecardSettings function:${key} : ${error.message}`
+          `Error in getScorecardSettings function:${key} : ${error.message}`,
         );
       }
     }
@@ -2992,12 +2982,12 @@ const getPlotParamsFromScorecardInstance = new ValidatedMethod({
           params.userName,
           params.name,
           params.submitted,
-          params.processedAt
+          params.processedAt,
         );
       }
     } catch (error) {
       throw new Meteor.Error(
-        `Error in getPlotParamsFromScorecardInstance function:${error.message}`
+        `Error in getPlotParamsFromScorecardInstance function:${error.message}`,
       );
     }
   },
@@ -3092,7 +3082,7 @@ const setCurveParamDisplayText = new ValidatedMethod({
     if (Meteor.isServer) {
       return matsCollections[params.paramName].update(
         { name: params.paramName },
-        { $set: { controlButtonText: params.newText } }
+        { $set: { controlButtonText: params.newText } },
       );
     }
   },
@@ -3120,7 +3110,7 @@ const getScorecardData = new ValidatedMethod({
         params.userName,
         params.name,
         params.submitted,
-        params.processedAt
+        params.processedAt,
       );
     }
   },
@@ -3255,7 +3245,7 @@ const removeAuthorization = new ValidatedMethod({
             $pull: {
               roles: roleName,
             },
-          }
+          },
         );
       }
       // if user and no role remove the user
@@ -3282,7 +3272,7 @@ const removeAuthorization = new ValidatedMethod({
           },
           {
             multi: true,
-          }
+          },
         );
       }
       return false;
@@ -3342,14 +3332,14 @@ const applySettingsData = new ValidatedMethod({
       const { settings } = settingsParam;
       console.log(
         "applySettingsData - matsCollections.appName.findOne({}) is ",
-        matsCollections.appName.findOne({})
+        matsCollections.appName.findOne({}),
       );
       const { appName } = matsCollections.Settings.findOne({});
       _write_settings(settings, appName);
       // in development - when being run by meteor, this should force a restart of the app.
       // in case I am in a container - exit and force a reload
       console.log(
-        `applySettingsData - process.env.NODE_ENV is: ${process.env.NODE_ENV}`
+        `applySettingsData - process.env.NODE_ENV is: ${process.env.NODE_ENV}`,
       );
       if (process.env.NODE_ENV !== "development") {
         console.log("applySettingsData - exiting after writing new Settings");
@@ -3515,7 +3505,7 @@ const resetApp = async function (appRef) {
         }
       } catch (e) {
         console.log(
-          `${poolName}:  not initialized-- could not open connection: Error:${e.message}`
+          `${poolName}:  not initialized-- could not open connection: Error:${e.message}`,
         );
         Meteor.settings.public.undefinedRoles =
           Meteor.settings.public.undefinedRoles === undefined
@@ -3533,7 +3523,7 @@ const resetApp = async function (appRef) {
       Meteor.settings.public.undefinedRoles.length > 1
     ) {
       throw new Meteor.Error(
-        `dbpools not initialized ${Meteor.settings.public.undefinedRoles}`
+        `dbpools not initialized ${Meteor.settings.public.undefinedRoles}`,
       );
     }
 
@@ -3570,7 +3560,7 @@ const resetApp = async function (appRef) {
             metaDataRef,
             {
               upsert: true,
-            }
+            },
           );
         }
       }
@@ -3601,7 +3591,7 @@ const resetApp = async function (appRef) {
       appDefaultModel,
       thresholdUnits,
       appMessage,
-      scorecard
+      scorecard,
     );
     matsCollections.PlotParams.remove({});
     matsCollections.CurveTextPatterns.remove({});
@@ -3625,7 +3615,7 @@ const resetApp = async function (appRef) {
         });
       } else {
         throw new Meteor.Error(
-          "apps_to_score are not initialized in app settings--cannot build selectors"
+          "apps_to_score are not initialized in app settings--cannot build selectors",
         );
       }
     }
@@ -3675,11 +3665,11 @@ const saveLayout = new ValidatedMethod({
               curveOpsUpdate,
               annotation,
             },
-          }
+          },
         );
       } catch (error) {
         throw new Meteor.Error(
-          `Error in saveLayout function:${key} : ${error.message}`
+          `Error in saveLayout function:${key} : ${error.message}`,
         );
       }
     }
@@ -3706,8 +3696,8 @@ const saveScorecardSettings = new ValidatedMethod({
           `saveScorecardSettings(${key}):\n${JSON.stringify(
             scorecardSettings,
             null,
-            2
-          )}`
+            2,
+          )}`,
         );
         // global cbScorecardSettingsPool
         (async function (id, doc) {
@@ -3752,7 +3742,7 @@ const saveSettings = new ValidatedMethod({
         permission: params.permission,
         savedAt: new Date(),
         savedBy: !Meteor.user() ? "anonymous" : user,
-      }
+      },
     );
   },
 });
@@ -3793,7 +3783,7 @@ const testGetTables = new ValidatedMethod({
           params.host,
           params.bucket,
           params.user,
-          params.password
+          params.password,
         );
         try {
           const result = await cbUtilities.queryCB("select NOW_MILLIS() as time");
@@ -3852,7 +3842,7 @@ const testSetMetaDataTableUpdatesLastRefreshedBack = new ValidatedMethod({
         $set: {
           lastRefreshed: 0,
         },
-      }
+      },
     );
     return metaDataTableUpdates.find({}).fetch();
   },

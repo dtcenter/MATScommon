@@ -152,7 +152,7 @@ const dateConvert = function (dStr) {
       now.getUTCDate(),
       now.getUTCHours(),
       now.getUTCMinutes(),
-      now.getUTCSeconds()
+      now.getUTCSeconds(),
     );
     var yr = date.getUTCFullYear();
     var day = date.getUTCDate();
@@ -300,7 +300,6 @@ const doColorScheme = function () {
 
 // utility for google login capabilities in MATS -- broken for esrl.noaa.gov/gsd/mats?
 const doCredentials = function () {
-  
   if (
     matsCollections.Settings.findOne({}) === undefined ||
     matsCollections.Settings.findOne({}).resetFromCode === undefined ||
@@ -311,11 +310,6 @@ const doCredentials = function () {
   if (matsCollections.Credentials.find().count() === 0) {
     matsCollections.Credentials.insert({
       name: "oauth_google",
-
-
-
-
-
     });
   }
 };
@@ -351,7 +345,7 @@ const doSettings = function (
   appDefaultModel,
   thresholdUnits,
   appMessage,
-  scorecard
+  scorecard,
 ) {
   if (
     matsCollections.Settings.findOne({}) === undefined ||
@@ -405,7 +399,7 @@ const callMetadataAPI = function (
   destinationStructure,
   expectedApps,
   fakeMetadata,
-  hideOtherFor
+  hideOtherFor,
 ) {
   const Future = require("fibers/future");
   const pFuture = new Future();
@@ -522,7 +516,7 @@ const calculateStatScalar = function (
   modelSum,
   obsSum,
   absSum,
-  statistic
+  statistic,
 ) {
   if (
     isNaN(squareDiffSum) ||
@@ -833,7 +827,7 @@ const checkDiffContourSignificanceCTC = function (
   sM,
   sC,
   sigType,
-  statistic
+  statistic,
 ) {
   const minuendData = {
     hit: mH,
@@ -944,7 +938,7 @@ const setHistogramParameters = function (plotParams) {
       binNum = Number(plotParams["bin-number"]);
       if (isNaN(binNum)) {
         throw new Error(
-          "Error parsing bin number: please enter the desired number of bins."
+          "Error parsing bin number: please enter the desired number of bins.",
         );
       }
       break;
@@ -967,7 +961,7 @@ const setHistogramParameters = function (plotParams) {
       binNum = Number(plotParams["bin-number"]);
       if (isNaN(binNum)) {
         throw new Error(
-          "Error parsing bin number: please enter the desired number of bins."
+          "Error parsing bin number: please enter the desired number of bins.",
         );
       }
       pivotVal = 0;
@@ -978,7 +972,7 @@ const setHistogramParameters = function (plotParams) {
       binNum = Number(plotParams["bin-number"]);
       if (isNaN(binNum)) {
         throw new Error(
-          "Error parsing bin number: please enter the desired number of bins."
+          "Error parsing bin number: please enter the desired number of bins.",
         );
       }
       pivotVal = Number(plotParams["bin-pivot"]);
@@ -997,19 +991,19 @@ const setHistogramParameters = function (plotParams) {
             return item;
           }
           throw new Error(
-            "Error parsing bin bounds: please enter  at least two numbers delimited by commas."
+            "Error parsing bin bounds: please enter  at least two numbers delimited by commas.",
           );
         });
         binNum = binBounds.length + 1; // add 1 because these are inner bin bounds
       } catch (e) {
         throw new Error(
-          "Error parsing bin bounds: please enter  at least two numbers delimited by commas."
+          "Error parsing bin bounds: please enter  at least two numbers delimited by commas.",
         );
       }
       // make sure that we've been given at least two good bin bounds (enough to make one bin).
       if (binNum < 3) {
         throw new Error(
-          "Error parsing bin bounds: please enter at least two numbers delimited by commas."
+          "Error parsing bin bounds: please enter at least two numbers delimited by commas.",
         );
       }
       break;
@@ -1019,7 +1013,7 @@ const setHistogramParameters = function (plotParams) {
       binNum = Number(plotParams["bin-number"]);
       if (isNaN(binNum)) {
         throw new Error(
-          "Error parsing bin number: please enter the desired number of bins."
+          "Error parsing bin number: please enter the desired number of bins.",
         );
       }
       binStart = Number(plotParams["bin-start"]);
@@ -1029,7 +1023,7 @@ const setHistogramParameters = function (plotParams) {
       binStride = Number(plotParams["bin-stride"]);
       if (isNaN(binStride)) {
         throw new Error(
-          "Error parsing bin stride: please enter the desired bin stride."
+          "Error parsing bin stride: please enter the desired bin stride.",
         );
       }
       break;
@@ -1053,7 +1047,7 @@ const calculateHistogramBins = function (
   curveSubStats,
   curveSubSecs,
   binParams,
-  appParams
+  appParams,
 ) {
   // binStart and binStride will only be defined if the user wants to specify the bin spacing.
   // otherwise, we'll use the mean and standard deviation of the data to space the bins.
@@ -1155,7 +1149,7 @@ const prescribeHistogramBins = function (
   curveSubStats,
   curveSubSecs,
   binParams,
-  appParams
+  appParams,
 ) {
   const binStats = {};
 
@@ -1227,7 +1221,7 @@ const sortHistogramBins = function (
   binNum,
   masterBinStats,
   appParams,
-  d
+  d,
 ) {
   // need maps to hold the sub values and seconds (and levels) for each bin, after the bin bounds are calculated.
   const binSubStats = {};
@@ -1284,7 +1278,7 @@ const sortHistogramBins = function (
       binSubStats[b_idx],
       binSubSecs[b_idx],
       binSubLevs[b_idx],
-      appParams
+      appParams,
     );
     bin_mean = binStats.d_mean;
     bin_sd = binStats.sd;
@@ -1439,7 +1433,7 @@ const removePoint = function (
   statVarName,
   isCTC,
   isScalar,
-  hasLevels
+  hasLevels,
 ) {
   data.x.splice(di, 1);
   data.y.splice(di, 1);
@@ -1509,7 +1503,7 @@ const addNullPoint = function (
   statVarName,
   isCTC,
   isScalar,
-  hasLevels
+  hasLevels,
 ) {
   data[indVarName].splice(di, 0, newIndVar);
   data[statVarName].splice(di, 0, null);
