@@ -72,7 +72,7 @@ const setGoogleCred = function () {
           service: "google",
           loginStyle: "popup",
           secret: gSecret,
-     gid,
+          gid,
         });
       }
     }
