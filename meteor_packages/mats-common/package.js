@@ -82,8 +82,7 @@ Package.onUse(function (api) {
   api.use("jquery@3.0.0");
 
   // Layout management for Blaze templates
-  // Version is frozen because update has incompatibilities
-  api.use("pwix:blaze-layout@=2.3.3");
+  api.use("pwix:blaze-layout");
 
   // Spacebars is the Meteor templating language
   api.use("spacebars");

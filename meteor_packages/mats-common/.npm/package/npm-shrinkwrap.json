@@ -858,10 +858,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-darwin-arm64-napi/-/couchbase-darwin-arm64-napi-4.8.0.tgz",
         "integrity": "sha512-02GCDF5uzUI6xaapnUd5y1wiY+kyRK+1daN1RUThUaqnxASF6j3P2wnrMb0H8ohi0TVOWtjL3Jf54banz7ALAg==",
-        "cpu": ["arm64"],
+        "cpu": [
+          "arm64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["darwin"],
+        "os": [
+          "darwin"
+        ],
         "engines": {
           "node": ">=16"
         }
@@ -870,10 +874,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-darwin-x64-napi/-/couchbase-darwin-x64-napi-4.8.0.tgz",
         "integrity": "sha512-bFUGdZaejfkSnx6K2UyepB7xo2yfP+bU+PINnWf1VOKjVRSx1RAaHxHH3lIEeFJESyNc+ZDucADKfaDLAb3drw==",
-        "cpu": ["x64"],
+        "cpu": [
+          "x64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["darwin"],
+        "os": [
+          "darwin"
+        ],
         "engines": {
           "node": ">=16"
         }
@@ -882,10 +890,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-linux-arm64-napi/-/couchbase-linux-arm64-napi-4.8.0.tgz",
         "integrity": "sha512-Rqf+ngqRC6Wk/g7l5naKRi5Qi/agj/oaK9vC0CLs0S+iRFzF9MzOmZXJBXLefFZauM4H8wckVe1akGdRPNXlwA==",
-        "cpu": ["arm64"],
+        "cpu": [
+          "arm64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["linux"],
+        "os": [
+          "linux"
+        ],
         "engines": {
           "node": ">=16"
         }
@@ -894,10 +906,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-linux-x64-napi/-/couchbase-linux-x64-napi-4.8.0.tgz",
         "integrity": "sha512-/fsEpVsCPpgGMr/9Z+YPzP51apc2+65TjjT8W8rVJWzIssd2rYXE4s4EHG7SjPm3RIafRRxbDfdP9schQHQ9pA==",
-        "cpu": ["x64"],
+        "cpu": [
+          "x64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["linux"],
+        "os": [
+          "linux"
+        ],
         "engines": {
           "node": ">=16"
         }
@@ -906,10 +922,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-linuxmusl-arm64-napi/-/couchbase-linuxmusl-arm64-napi-4.8.0.tgz",
         "integrity": "sha512-M+LhcZDWPWM0jVffTTwRpT518/KGYOKKhegCim3JE0j5cBU315BW3nLPumIkyLiU7BEwR0zhAipS6fkYEVLYbA==",
-        "cpu": ["arm64"],
+        "cpu": [
+          "arm64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["linux"],
+        "os": [
+          "linux"
+        ],
         "engines": {
           "node": ">=16"
         }
@@ -918,10 +938,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-linuxmusl-x64-napi/-/couchbase-linuxmusl-x64-napi-4.8.0.tgz",
         "integrity": "sha512-gPvXbUbehpI28rwhxX1NfRBTnSNoz+mQKCMFpVjhvPio46REFjAC2unnpWjt2SB6ghI2qmeGZpUVR6hAMedBxw==",
-        "cpu": ["x64"],
+        "cpu": [
+          "x64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["linux"],
+        "os": [
+          "linux"
+        ],
         "engines": {
           "node": ">=16"
         }
@@ -930,10 +954,14 @@
         "version": "4.8.0",
         "resolved": "https://registry.npmjs.org/@couchbase/couchbase-win32-x64-napi/-/couchbase-win32-x64-napi-4.8.0.tgz",
         "integrity": "sha512-0iVGBlcQAKnnLt/tR5xe9GjIhLHzsy9/7vOnxEXoXEOQl7k2A/yHlnipZ/itjBao0szUSZmwNqdF3cMZ6aVucw==",
-        "cpu": ["x64"],
+        "cpu": [
+          "x64"
+        ],
         "license": "Apache-2.0",
         "optional": true,
-        "os": ["win32"],
+        "os": [
+          "win32"
+        ],
         "engines": {
           "node": ">=16"
         }

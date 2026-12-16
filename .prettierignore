@@ -1,6 +1,7 @@
 static
 **/.meteor
 **/README.md
+meteor_packages/mats-common/.npm/package/npm-shrinkwrap.json
 
 # GitHub Actions
 .github
