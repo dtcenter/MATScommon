@@ -17,7 +17,7 @@ Package.describe({
 });
 
 Package.onUse(function (api) {
-  api.versionsFrom("3.6.1");
+  api.versionsFrom("3.6.3");
   Npm.depends({
     // ******* npm packages
 
@@ -37,8 +37,8 @@ Package.onUse(function (api) {
     "object-sizeof": "3.0.1",
 
     // data tables for scorecard
-    "datatables.net-bs": "3.1.6",
-    "datatables.net-dt": "3.1.6",
+    "datatables.net-bs": "3.1.8",
+    "datatables.net-dt": "3.1.8",
 
     // saving to png or csv files
     html2canvas: "1.4.1",
@@ -82,8 +82,7 @@ Package.onUse(function (api) {
   api.use("jquery@3.0.0");
 
   // Layout management for Blaze templates
-  // Version is frozen because update has incompatibilities
-  api.use("pwix:blaze-layout@=2.3.3");
+  api.use("pwix:blaze-layout");
 
   // Spacebars is the Meteor templating language
   api.use("spacebars");
